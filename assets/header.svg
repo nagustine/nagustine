@@ -1,50 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="nagustine terminal hologram header">
   <defs>
     <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#10243a"/>
-      <stop offset="70%" stop-color="#0d1117"/>
+      <stop offset="0%" stop-color="#112842"/>
+      <stop offset="65%" stop-color="#0d1117"/>
       <stop offset="100%" stop-color="#0d1117"/>
     </radialGradient>
     <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <clipPath id="holoClip">
-      <circle cx="660" cy="168" r="92"/>
+      <circle cx="660" cy="168" r="96"/>
     </clipPath>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+      /* Default: semua teks terlihat penuh (aman jika animasi tidak jalan) */
+      .ln { clip-path: none; opacity: 1; }
+      .cursor { fill: #7ee7ff; opacity: 0.9; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .l1 { animation: ty 0.45s steps(8, end) 0.2s both; }
+        .l2 { animation: ty 0.75s steps(20, end) 0.7s both; }
+        .l3 { animation: ty 1.0s steps(35, end) 1.5s both; }
+        .l4 { animation: ty 0.85s steps(28, end) 2.6s both; }
+        .l5 { animation: ty 0.75s steps(24, end) 3.5s both; }
+        .l6 { animation: ty 0.85s steps(28, end) 4.3s both; }
+        .l7 { animation: ty 1.35s steps(55, end) 5.2s both; }
+        .l8 { animation: ty 0.85s steps(26, end) 6.6s both; }
+        @keyframes ty {
+          0% { clip-path: inset(-6px 100% -6px 0); }
+          100% { clip-path: inset(-6px 0 -6px 0); }
+        }
+        .cursor {
+          animation: blink 1s steps(2, start) 7.5s infinite;
+          opacity: 0;
+        }
+        @keyframes blink {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
+        }
+      }
+
       .ring { fill: none; stroke: #58a6ff; stroke-width: 1; opacity: 0.45; }
       .ring-soft { fill: none; stroke: #7ee7ff; stroke-width: 1.4; opacity: 0.22; filter: url(#softGlow); }
-      .tick { stroke: #58a6ff; stroke-width: 1; opacity: 0.5; }
+      .tick { stroke: #58a6ff; stroke-width: 1; opacity: 0.55; }
       .dots { fill: none; stroke-linecap: round; }
-      .d1 { stroke: #1f4e78; stroke-width: 2.2; opacity: 0.6; }
-      .d2 { stroke: #2f7ec2; stroke-width: 2.5; opacity: 0.82; }
-      .d3 { stroke: #58a6ff; stroke-width: 2.8; opacity: 0.95; }
-      .d4 { stroke: #7ee7ff; stroke-width: 3.1; opacity: 1; }
-      .d5 { stroke: #d7f7ff; stroke-width: 3.3; opacity: 1; filter: url(#softGlow); }
-      .scanline { fill: #7ee7ff; opacity: 0.16; animation: scanMove 4.5s ease-in-out infinite alternate; }
-      @keyframes scanMove {
-        0% { transform: translateY(10px); opacity: 0.04; }
-        50% { opacity: 0.2; }
-        100% { transform: translateY(175px); opacity: 0.04; }
+      .d1 { stroke: #1f4e78; stroke-width: 2.5; opacity: 0.68; }
+      .d2 { stroke: #2f7ec2; stroke-width: 2.9; opacity: 0.85; }
+      .d3 { stroke: #58a6ff; stroke-width: 3.1; opacity: 0.96; }
+      .d4 { stroke: #7ee7ff; stroke-width: 3.3; opacity: 1; }
+      .d5 { stroke: #d7f7ff; stroke-width: 3.4; opacity: 1; filter: url(#softGlow); }
+
+      .scanline {
+        fill: #7ee7ff;
+        opacity: 0.14;
+        animation: scanMove 4.6s ease-in-out infinite alternate;
       }
-      .cursor { fill: #7ee7ff; animation: blink 1s steps(2, start) infinite; }
-      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes scanMove {
+        0% { transform: translateY(24px); opacity: 0.04; }
+        50% { opacity: 0.2; }
+        100% { transform: translateY(218px); opacity: 0.04; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .scanline, .cursor { animation: none; }
-        .scanline { display: none; }
+        .scanline { animation: none; display: none; }
       }
     </style>
   </defs>
 
-  <!-- Background -->
+  <!-- Main Frame -->
   <rect width="800" height="300" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
-  <!-- Terminal Window (Left) -->
+  <!-- Left: Terminal Window -->
   <rect x="20" y="18" width="496" height="264" rx="10" fill="#161b22" stroke="#30363d"/>
   <path d="M20 28 Q20 18 30 18 L506 18 Q516 18 516 28 L516 46 L20 46 Z" fill="#161b22"/>
   <line x1="20" y1="46" x2="516" y2="46" stroke="#30363d"/>
@@ -53,139 +84,171 @@
   <circle cx="70" cy="32" r="4.5" fill="#58a6ff" opacity="0.8"/>
   <text x="268" y="36" text-anchor="middle" class="mono" font-size="12" fill="#8b949e">nagustine@github</text>
 
-  <!-- Terminal Text: Base fully visible; SMIL animate only reveals if supported -->
+  <!-- Terminal Lines -->
   <g class="mono" font-size="13.5">
-    <!-- Line 1 -->
-    <clipPath id="c1"><rect x="36" y="72" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.5s" begin="0.2s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c1)"><text x="36" y="88" fill="#e6edf3"><tspan fill="#58a6ff">$</tspan> whoami</text></g>
-
-    <!-- Line 2 -->
-    <clipPath id="c2"><rect x="36" y="98" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.8s" begin="0.8s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c2)"><text x="36" y="114" fill="#e6edf3" font-weight="700">Dea Apriani Agustin</text></g>
-
-    <!-- Line 3 -->
-    <clipPath id="c3"><rect x="36" y="124" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="1.0s" begin="1.7s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c3)"><text x="36" y="140" fill="#e6edf3"><tspan fill="#8b949e">role:</tspan> Software Engineer in the Making</text></g>
-
-    <!-- Line 4 -->
-    <clipPath id="c4"><rect x="36" y="150" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.9s" begin="2.8s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c4)"><text x="36" y="166" fill="#e6edf3"><tspan fill="#8b949e">focus:</tspan> Web and Mobile Development</text></g>
-
-    <!-- Line 5 -->
-    <clipPath id="c5"><rect x="36" y="176" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.8s" begin="3.8s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c5)"><text x="36" y="192" fill="#e6edf3"><tspan fill="#8b949e">stack:</tspan> Flutter, Firebase, Dart</text></g>
-
-    <!-- Line 6 -->
-    <clipPath id="c6"><rect x="36" y="202" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.9s" begin="4.7s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c6)"><text x="36" y="218" fill="#e6edf3"><tspan fill="#8b949e">campus:</tspan> Universitas Negeri Surabaya</text></g>
-
-    <!-- Line 7 -->
-    <clipPath id="c7"><rect x="36" y="228" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="1.5s" begin="5.7s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c7)"><text x="36" y="244" fill="#e6edf3" font-size="12.2"><tspan fill="#8b949e">award:</tspan> National &amp; International Infographic Competition Winner</text></g>
-
-    <!-- Line 8 -->
-    <clipPath id="c8"><rect x="36" y="254" width="460" height="20"><animate attributeName="width" from="0" to="460" dur="0.9s" begin="7.3s" fill="freeze"/></rect></clipPath>
-    <g clip-path="url(#c8)"><text x="36" y="270" fill="#7ee7ff"><tspan fill="#8b949e">contact:</tspan> deayyaa16@gmail.com</text></g>
+    <g class="ln l1">
+      <text x="36" y="88" fill="#e6edf3"><tspan fill="#58a6ff">$</tspan> whoami</text>
+    </g>
+    <g class="ln l2">
+      <text x="36" y="114" fill="#e6edf3" font-weight="700">Dea Apriani Agustin</text>
+    </g>
+    <g class="ln l3">
+      <text x="36" y="140" fill="#e6edf3"><tspan fill="#8b949e">role:</tspan> Software Engineer in the Making</text>
+    </g>
+    <g class="ln l4">
+      <text x="36" y="166" fill="#e6edf3"><tspan fill="#8b949e">focus:</tspan> Web and Mobile Development</text>
+    </g>
+    <g class="ln l5">
+      <text x="36" y="192" fill="#e6edf3"><tspan fill="#8b949e">stack:</tspan> Flutter, Firebase, Dart</text>
+    </g>
+    <g class="ln l6">
+      <text x="36" y="218" fill="#e6edf3"><tspan fill="#8b949e">campus:</tspan> Universitas Negeri Surabaya</text>
+    </g>
+    <g class="ln l7">
+      <text x="36" y="244" fill="#e6edf3" font-size="11.8"><tspan fill="#8b949e">award:</tspan> National &amp; International Infographic Competition Winner</text>
+    </g>
+    <g class="ln l8">
+      <text x="36" y="270" fill="#7ee7ff"><tspan fill="#8b949e">contact:</tspan> deayyaa16@gmail.com</text>
+    </g>
   </g>
 
-  <!-- Blinking Cursor -->
-  <rect x="36" y="258" width="8" height="14" rx="1" class="cursor"/>
+  <!-- Cursor at end of last line -->
+  <rect x="272" y="256" width="8" height="15" rx="1" class="cursor"/>
 
-  <!-- Right: "Hi, I am Yaya" + Hologram Portrait -->
+  <!-- Right: "Hi, I am Yaya" Badge -->
   <g>
-    <!-- Badge -->
-    <rect x="535" y="22" width="250" height="32" rx="16" fill="#161b22" stroke="#30363d"/>
-    <circle cx="554" cy="38" r="3.5" fill="#7ee7ff"/>
-    <text x="664" y="42.5" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#e6edf3">
+    <rect x="532" y="20" width="260" height="32" rx="16" fill="#161b22" stroke="#30363d"/>
+    <circle cx="552" cy="36" r="3.5" fill="#7ee7ff"/>
+    <text x="666" y="40.5" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#e6edf3">
       Hi, I am <tspan fill="#7ee7ff">Yaya</tspan>
     </text>
 
     <!-- Radar Rings -->
     <circle cx="660" cy="168" r="104" fill="url(#bgGlow)"/>
-    <circle class="ring" cx="660" cy="168" r="112"/>
-    <circle class="ring" cx="660" cy="168" r="104" stroke-dasharray="2 6"/>
-    <circle class="ring-soft" cx="660" cy="168" r="99"/>
+    <circle class="ring" cx="660" cy="168" r="113"/>
+    <circle class="ring" cx="660" cy="168" r="105" stroke-dasharray="2 6"/>
+    <circle class="ring-soft" cx="660" cy="168" r="100"/>
     <g class="tick">
-      <line x1="660" y1="50" x2="660" y2="58"/>
-      <line x1="660" y1="278" x2="660" y2="286"/>
-      <line x1="542" y1="168" x2="550" y2="168"/>
-      <line x1="770" y1="168" x2="778" y2="168"/>
+      <line x1="660" y1="48" x2="660" y2="56"/>
+      <line x1="660" y1="280" x2="660" y2="288"/>
+      <line x1="540" y1="168" x2="548" y2="168"/>
+      <line x1="772" y1="168" x2="780" y2="168"/>
     </g>
 
-    <!-- Dot-matrix Portrait inside circle -->
+    <!-- Dot-Matrix Hologram Portrait (Yaya) -->
     <g clip-path="url(#holoClip)">
-      <g transform="translate(542, 50) scale(0.98)">
+      <g transform="translate(561, 69) scale(0.825)">
 
-        <!-- Tier 1: Hijab silhouette, shoulders, dark sleeve (headscarf arch + base) -->
+        <!-- Tier 1: Outer hijab silhouette, folds & dark sleeve -->
         <path class="dots d1" d="
-          M52 72h.01M56 68h.01M60 64h.01M64 60h.01M68 56h.01M72 52h.01M76 48h.01M80 44h.01M84 40h.01M88 36h.01M92 32h.01M96 28h.01M100 24h.01M104 20h.01M108 16h.01M112 16h.01M116 16h.01M120 16h.01M124 16h.01M128 16h.01M132 20h.01M136 24h.01M140 28h.01M144 32h.01M148 36h.01M152 40h.01M156 44h.01M160 48h.01M164 52h.01M168 56h.01M172 60h.01M176 64h.01M180 68h.01M184 72h.01M184 76h.01M184 80h.01M184 84h.01M184 88h.01M184 92h.01M184 96h.01M184 100h.01M184 104h.01M184 108h.01M184 112h.01M184 116h.01M184 120h.01M184 124h.01M184 128h.01M184 132h.01M184 136h.01M184 140h.01M184 144h.01M184 148h.01M184 152h.01M184 156h.01M184 160h.01M184 164h.01M184 168h.01M184 172h.01M184 176h.01M184 180h.01M184 184h.01M184 188h.01
-          M48 76h.01M48 80h.01M48 84h.01M48 88h.01M48 92h.01M48 96h.01M48 100h.01M48 104h.01M48 108h.01M48 112h.01M48 116h.01M48 120h.01M48 124h.01M48 128h.01M48 132h.01M48 136h.01M48 140h.01M48 144h.01M48 148h.01M48 152h.01M48 156h.01M48 160h.01M48 164h.01M48 168h.01M48 172h.01M48 176h.01M48 180h.01M48 184h.01M48 188h.01
-          M52 184h.01M56 184h.01M60 184h.01M64 184h.01M68 184h.01M72 184h.01M76 184h.01M80 184h.01M84 184h.01M88 184h.01M92 184h.01M96 184h.01M100 184h.01M104 184h.01M108 184h.01M112 184h.01M116 184h.01M120 184h.01M124 184h.01M128 184h.01M132 184h.01M136 184h.01M140 184h.01M144 184h.01M148 184h.01M152 184h.01M156 184h.01M160 184h.01M164 184h.01M168 184h.01M172 184h.01M176 184h.01M180 184h.01
+          M52 112h0M52 120h0M52 128h0M52 136h0M52 144h0M52 152h0M52 160h0M52 168h0M56 96h0M56 104h0M56 112h0M56 120h0M56 128h0M56 136h0M56 144h0M56 152h0M56 160h0M56 168h0M56 176h0
+          M60 84h0M60 92h0M60 100h0M60 108h0M60 116h0M60 124h0M60 132h0M60 140h0M60 148h0M60 156h0M60 164h0M60 172h0M60 180h0M60 188h0
+          M64 72h0M64 80h0M64 88h0M64 96h0M64 104h0M64 112h0M64 120h0M64 128h0M64 136h0M64 144h0M64 152h0M64 160h0M64 168h0M64 176h0M64 184h0M64 192h0
+          M68 60h0M68 68h0M68 76h0M68 84h0M68 92h0M68 100h0M68 108h0M68 116h0M68 124h0M68 132h0M68 140h0M68 148h0M68 156h0M68 164h0M68 172h0M68 180h0M68 188h0M68 196h0
+          M72 56h0M72 64h0M72 72h0M72 80h0M72 88h0M72 96h0M72 104h0M72 112h0M72 120h0M72 128h0M72 136h0M72 144h0M72 152h0M72 160h0M72 168h0M72 176h0M72 184h0M72 192h0M72 200h0
+          M172 84h0M172 92h0M172 100h0M172 108h0M172 116h0M172 124h0M172 132h0M172 140h0M172 148h0M172 156h0M172 164h0M172 172h0M172 180h0
+          M176 72h0M176 80h0M176 88h0M176 96h0M176 104h0M176 112h0M176 120h0M176 128h0M176 136h0M176 144h0M176 152h0M176 160h0M176 168h0M176 176h0M176 184h0
+          M180 80h0M180 88h0M180 96h0M180 104h0M180 112h0M180 120h0M180 128h0M180 136h0M180 144h0M180 152h0M180 160h0M180 168h0M180 176h0M180 184h0
+          M148 176h0M152 180h0M156 176h0M160 172h0M164 168h0M168 164h0M172 160h0M176 156h0M164 180h0M168 176h0M172 172h0M176 168h0M180 164h0M168 188h0M172 184h0M176 180h0M180 176h0
         "/>
 
-        <!-- Tier 2: Hijab folds and face contour shading -->
+        <!-- Tier 2: Mid-dark hijab body, shadow contours, hand -->
         <path class="dots d2" d="
-          M58 76h.01M62 72h.01M66 68h.01M70 64h.01M74 60h.01M78 56h.01M82 52h.01M86 48h.01M90 44h.01M94 40h.01M98 36h.01M102 32h.01M106 28h.01M110 24h.01M114 24h.01M118 24h.01M122 24h.01M126 24h.01M130 28h.01M134 32h.01M138 36h.01M142 40h.01M146 44h.01M150 48h.01M154 52h.01M158 56h.01M162 60h.01M166 64h.01M170 68h.01M174 72h.01
-          M60 84h.01M64 80h.01M68 76h.01M72 72h.01M76 68h.01M80 64h.01M84 60h.01M88 56h.01M92 52h.01M96 48h.01M100 44h.01M104 40h.01M108 36h.01M112 32h.01M116 32h.01M120 32h.01M124 32h.01M128 36h.01M132 40h.01M136 44h.01M140 48h.01M144 52h.01M148 56h.01M152 60h.01M156 64h.01M160 68h.01M164 72h.01M168 76h.01M172 80h.01
-          M72 160h.01M76 156h.01M80 152h.01M84 148h.01M88 144h.01M92 140h.01M96 136h.01M100 132h.01M104 128h.01M108 124h.01M112 120h.01M116 116h.01M120 112h.01M124 108h.01M128 104h.01M132 100h.01M136 96h.01M140 92h.01M144 88h.01M148 84h.01M152 80h.01M156 76h.01M160 72h.01
-          M148 168h.01M152 164h.01M156 160h.01M160 156h.01M164 152h.01M168 148h.01M172 144h.01M176 140h.01M152 176h.01M156 172h.01M160 168h.01M164 164h.01M168 160h.01M172 156h.01M176 152h.01M180 148h.01
+          M76 52h0M80 48h0M84 44h0M88 40h0M92 36h0M96 32h0M100 28h0
+          M76 64h0M80 60h0M84 56h0M88 52h0M92 48h0M96 44h0M100 40h0M104 36h0M108 32h0
+          M76 76h0M80 72h0M84 68h0M88 64h0M92 60h0M96 56h0M100 52h0M104 48h0M108 44h0
+          M76 88h0M80 84h0M84 80h0M88 76h0
+          M76 100h0M80 96h0M84 92h0M88 88h0
+          M76 112h0M80 108h0M84 104h0M88 100h0
+          M76 124h0M80 120h0M84 116h0M88 112h0
+          M76 136h0M80 132h0M84 128h0M88 124h0
+          M76 148h0M80 144h0M84 140h0M88 136h0
+          M76 160h0M80 156h0M84 152h0M88 148h0
+          M76 172h0M80 168h0M84 164h0M88 160h0
+          M128 36h0M132 40h0M136 44h0M140 48h0M144 52h0M148 56h0M152 60h0M156 64h0M160 68h0M164 72h0M168 76h0
+          M136 56h0M140 60h0M144 64h0M148 68h0M152 72h0M156 76h0M160 80h0M164 84h0
+          M144 76h0M148 80h0M152 84h0M156 88h0M160 92h0M164 96h0
+          M152 96h0M156 100h0M160 104h0M164 108h0
+          M156 112h0M160 116h0M164 120h0
+          M156 128h0M160 132h0M164 136h0
+          M156 144h0M160 148h0M164 152h0
+          M152 156h0M156 160h0M160 164h0M164 168h0
+          M144 168h0M148 172h0M152 176h0
         "/>
 
-        <!-- Tier 3: Face & hijab main midtone structure -->
+        <!-- Tier 3: Main hijab bright folds, face midtones -->
         <path class="dots d3" d="
-          M94 76h.01M98 72h.01M102 68h.01M106 64h.01M110 60h.01M114 56h.01M118 52h.01M122 52h.01M126 56h.01M130 60h.01M134 64h.01M138 68h.01M142 72h.01M146 76h.01
-          M90 84h.01M94 80h.01M98 76h.01M102 72h.01M106 68h.01M110 64h.01M114 60h.01M118 56h.01M122 56h.01M126 60h.01M130 64h.01M134 68h.01M138 72h.01M142 76h.01M146 80h.01M150 84h.01
-          M88 92h.01M92 88h.01M96 84h.01M100 80h.01M104 76h.01M108 72h.01M112 68h.01M116 64h.01M120 64h.01M124 64h.01M128 68h.01M132 72h.01M136 76h.01M140 80h.01M144 84h.01M148 88h.01M152 92h.01
-          M88 100h.01M92 96h.01M96 92h.01M100 88h.01M104 84h.01M108 80h.01M112 76h.01M116 72h.01M120 72h.01M124 72h.01M128 76h.01M132 80h.01M136 84h.01M140 88h.01M144 92h.01M148 96h.01M152 100h.01
-          M88 108h.01M92 104h.01M96 100h.01M100 96h.01M104 92h.01M108 88h.01M112 84h.01M116 80h.01M120 80h.01M124 80h.01M128 84h.01M132 88h.01M136 92h.01M140 96h.01M144 100h.01M148 104h.01M152 108h.01
-          M90 116h.01M94 112h.01M98 108h.01M102 104h.01M106 100h.01M110 96h.01M114 92h.01M118 88h.01M122 88h.01M126 88h.01M130 92h.01M134 96h.01M138 100h.01M142 104h.01M146 108h.01M150 112h.01M154 116h.01
-          M92 124h.01M96 120h.01M100 116h.01M104 112h.01M108 108h.01M112 104h.01M116 100h.01M120 96h.01M124 96h.01M128 96h.01M132 100h.01M136 104h.01M140 108h.01M144 112h.01M148 116h.01M152 120h.01M156 124h.01
-          M94 132h.01M98 128h.01M102 124h.01M106 120h.01M110 116h.01M114 112h.01M118 108h.01M122 104h.01M126 104h.01M130 104h.01M134 108h.01M138 112h.01M142 116h.01M146 120h.01M150 124h.01M154 128h.01M158 132h.01
-          M98 140h.01M102 136h.01M106 132h.01M110 128h.01M114 124h.01M118 120h.01M122 116h.01M126 112h.01M130 112h.01M134 116h.01M138 120h.01M142 124h.01M146 128h.01M150 132h.01M154 136h.01
-          M104 148h.01M108 144h.01M112 140h.01M116 136h.01M120 132h.01M124 128h.01M128 124h.01M132 124h.01M136 128h.01M140 132h.01M144 136h.01M148 140h.01
+          M96 44h0M100 40h0M104 36h0M108 32h0M112 30h0M116 28h0M120 28h0M124 30h0M128 34h0M132 38h0
+          M92 52h0M96 48h0M100 44h0M104 40h0M108 36h0M112 34h0M116 32h0M120 32h0M124 34h0M128 38h0M132 42h0
+          M88 60h0M92 56h0M96 52h0M100 48h0M104 44h0M108 40h0M112 38h0M116 38h0M120 38h0M124 40h0M128 44h0M132 48h0
+          M82 68h0M86 64h0M90 60h0M94 56h0
+          M80 76h0M84 72h0M88 68h0M92 64h0
+          M76 84h0M80 80h0M84 76h0M88 72h0
+          M74 92h0M78 88h0M82 84h0M86 80h0
+          M72 100h0M76 96h0M80 92h0M84 88h0
+          M72 108h0M76 104h0M80 100h0M84 96h0
+          M72 116h0M76 112h0M80 108h0M84 104h0
+          M72 124h0M76 120h0M80 116h0M84 112h0
+          M72 132h0M76 128h0M80 124h0M84 120h0
+          M72 140h0M76 136h0M80 132h0M84 128h0
+          M72 148h0M76 144h0M80 140h0M84 136h0
+          M72 156h0M76 152h0M80 148h0M84 144h0
+          M74 164h0M78 160h0M82 156h0M86 152h0
+          M78 172h0M82 168h0M86 164h0
+          M102 96h0M106 92h0M110 90h0M114 88h0M118 88h0M122 88h0M126 88h0M130 90h0M134 94h0
+          M98 104h0M102 100h0M106 98h0M110 96h0M114 94h0M118 94h0M122 94h0M126 94h0M130 96h0M134 100h0
+          M96 112h0M100 108h0M104 106h0M108 104h0M112 102h0M116 102h0M120 102h0M124 102h0M128 102h0M132 104h0M136 108h0
+          M96 120h0M100 116h0M104 114h0M108 112h0M114 110h0M118 110h0M122 110h0M126 110h0M130 110h0M134 112h0M138 116h0
+          M96 128h0M100 124h0M104 122h0M108 120h0M112 118h0M116 118h0M120 118h0M124 118h0M128 118h0M132 118h0M136 120h0M140 124h0
+          M96 136h0M100 132h0M104 130h0M108 128h0M112 126h0M116 124h0M120 124h0M124 124h0M128 124h0M132 124h0M136 126h0M140 130h0M144 134h0
+          M96 144h0M100 140h0M104 138h0M108 136h0M112 134h0M116 132h0M120 130h0M124 130h0M128 130h0M132 132h0M136 134h0M140 138h0M144 142h0
+          M98 152h0M102 148h0M106 146h0M110 144h0M114 140h0M118 138h0M122 136h0M126 136h0M130 138h0M134 140h0M138 144h0M142 148h0
+          M102 160h0M106 156h0M110 154h0M114 150h0M118 146h0M122 144h0M126 144h0M130 146h0M134 150h0M138 154h0M142 158h0
+          M108 168h0M112 164h0M116 160h0M120 156h0M124 154h0M128 156h0M132 160h0M136 164h0
+          M146 152h0M150 156h0M154 152h0M150 160h0M154 160h0M148 164h0
         "/>
 
-        <!-- Tier 4: Bright face areas, cheeks, hijab highlight, smile -->
+        <!-- Tier 4: Bright face highlights, hijab crown, cheeks, nose, smile -->
         <path class="dots d4" d="
-          M104 68h.01M108 64h.01M112 60h.01M116 56h.01M120 56h.01M124 60h.01M128 64h.01M132 68h.01
-          M100 76h.01M104 72h.01M108 68h.01M112 64h.01M116 60h.01M120 60h.01M124 64h.01M128 68h.01M132 72h.01M136 76h.01
-          M98 84h.01M102 80h.01M106 76h.01M110 72h.01M114 68h.01M118 68h.01M122 68h.01M126 72h.01M130 76h.01M134 80h.01M138 84h.01
-          M98 92h.01M102 88h.01M106 84h.01M110 80h.01M114 76h.01M118 76h.01M122 76h.01M126 80h.01M130 84h.01M134 88h.01M138 92h.01
-          M100 100h.01M104 96h.01M108 92h.01M112 88h.01M116 84h.01M120 84h.01M124 84h.01M128 88h.01M132 92h.01M136 96h.01M140 100h.01
-          M102 108h.01M106 104h.01M110 100h.01M114 96h.01M118 92h.01M122 92h.01M126 96h.01M130 100h.01M134 104h.01M138 108h.01
-          M106 116h.01M110 112h.01M114 108h.01M118 104h.01M122 100h.01M126 104h.01M130 108h.01M134 112h.01M138 116h.01
-          M110 124h.01M114 120h.01M118 116h.01M122 112h.01M126 112h.01M130 116h.01M134 120h.01M138 124h.01
-          M114 132h.01M118 128h.01M122 124h.01M126 124h.01M130 128h.01M134 132h.01
-          M120 140h.01M124 136h.01M128 136h.01M132 140h.01
-          M66 88h.01M70 84h.01M74 80h.01M78 76h.01M82 72h.01M86 68h.01M90 64h.01
-          M64 96h.01M68 92h.01M72 88h.01M76 84h.01M80 80h.01M84 76h.01M88 72h.01
-          M62 104h.01M66 100h.01M70 96h.01M74 92h.01M78 88h.01M82 84h.01M86 80h.01
-          M60 112h.01M64 108h.01M68 104h.01M72 100h.01M76 96h.01M80 92h.01M84 88h.01
-          M60 120h.01M64 116h.01M68 112h.01M72 108h.01M76 104h.01M80 100h.01
+          M100 58h0M104 54h0M108 52h0M112 50h0M116 50h0M120 52h0M124 54h0
+          M108 92h0M112 90h0M116 88h0M120 88h0M124 88h0M128 90h0M132 94h0
+          M106 100h0M110 96h0M114 94h0M118 92h0M122 92h0M126 92h0M130 94h0
+          M112 104h0M116 100h0M120 98h0M124 98h0M128 100h0
+          M104 134h0M108 130h0M112 128h0
+          M102 142h0M106 138h0M110 134h0M114 130h0
+          M104 148h0M108 144h0M112 140h0
+          M134 130h0M138 132h0M142 136h0
+          M136 136h0M140 140h0M144 144h0
+          M136 144h0M140 148h0
+          M120 118h0M124 116h0M122 122h0M124 126h0M122 130h0M124 134h0M122 138h0M126 132h0M126 138h0M122 144h0M126 146h0M124 150h0
+          M116 168h0M120 166h0M124 166h0M128 166h0M132 168h0
+          M118 174h0M122 176h0M126 176h0M130 174h0
+          M86 72h0M90 68h0M94 64h0M98 60h0
         "/>
 
-        <!-- Tier 5: Peak highlights (eyes catchlights, nose bridge, cheeks, smile) -->
+        <!-- Tier 5: Peak specular highlights -->
         <path class="dots d5" d="
-          M108 100h.01M112 100h.01M114 100h.01
-          M132 102h.01M136 102h.01M138 102h.01
-          M120 108h.01M124 108h.01M122 112h.01
-          M112 120h.01M116 120h.01M120 116h.01M124 116h.01M128 120h.01
-          M116 130h.01M120 128h.01M124 128h.01M128 130h.01
-          M118 136h.01M122 138h.01M126 138h.01M130 136h.01
-          M110 72h.01M114 70h.01M118 68h.01M122 68h.01M126 70h.01
+          M110 92h0M114 90h0M118 88h0M122 88h0M126 90h0
+          M108 116h0M143 114h0
+          M120 128h0M125 144h0M128 146h0
+          M106 140h0M110 138h0M138 134h0M142 136h0
+          M118 166h0M122 166h0M126 166h0M130 166h0
+          M104 54h0M108 52h0M112 52h0M116 52h0
         "/>
 
-        <!-- Facial voids (eyes & smile line) for clear expression -->
-        <circle cx="111" cy="102" r="4.2" fill="#0d1117" opacity="0.88"/>
-        <circle cx="136" cy="104" r="4.2" fill="#0d1117" opacity="0.88"/>
-        <circle cx="112" cy="101" r="1.5" fill="#d7f7ff"/>
-        <circle cx="137" cy="103" r="1.5" fill="#d7f7ff"/>
-        <path d="M114 126 Q123 133 132 127" fill="none" stroke="#0d1117" stroke-width="2.4" opacity="0.75" stroke-linecap="round"/>
-        <!-- Hijab inner face frame shadow -->
-        <path d="M88 92 Q96 62 120 58 Q146 62 154 94" fill="none" stroke="#0d1117" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+        <!-- Face Definition: Eye sockets, eyebrows, smile, hijab inner shadow -->
+        <circle cx="108" cy="116" r="5.2" fill="#0d1117" opacity="0.9"/>
+        <circle cx="143" cy="114" r="5.2" fill="#0d1117" opacity="0.9"/>
+        <circle cx="108" cy="116" r="1.7" fill="#d7f7ff"/>
+        <circle cx="143" cy="114" r="1.7" fill="#d7f7ff"/>
+        <path d="M101 106 Q108 102 116 105" fill="none" stroke="#0d1117" stroke-width="2.6" opacity="0.75" stroke-linecap="round"/>
+        <path d="M135 104 Q143 100 151 104" fill="none" stroke="#0d1117" stroke-width="2.6" opacity="0.75" stroke-linecap="round"/>
+        <path d="M114 167 Q126 174 138 166" fill="none" stroke="#0d1117" stroke-width="2.5" opacity="0.8" stroke-linecap="round"/>
+        <path d="M92 126 Q94 82 124 78 Q154 82 158 126" fill="none" stroke="#0d1117" stroke-width="4.2" opacity="0.65" stroke-linecap="round"/>
+        <path d="M112 182 Q126 186 140 180" fill="none" stroke="#0d1117" stroke-width="3.5" opacity="0.6" stroke-linecap="round"/>
       </g>
 
-      <!-- Soft scanline inside circle -->
+      <!-- Soft Moving Scanline (only animation on photo) -->
       <rect class="scanline" x="560" y="0" width="200" height="7" rx="3.5"/>
     </g>
   </g>
