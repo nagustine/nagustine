@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="nagustine Terminal Hologram Header" width="800" />
+  <img src="assets/header.svg?v=5" alt="nagustine Terminal Hologram Header" width="800" />
 </p>
 
 ## Tentang
