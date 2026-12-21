@@ -69,17 +69,6 @@
 
 ---
 
-## GitHub Stats
-
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=nagustine&show_icons=true&theme=tokyonight&hide_border=true&locale=en" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nagustine&layout=compact&theme=tokyonight&hide_border=true&locale=en" alt="Top languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=nagustine&theme=tokyonight&hide_border=true" alt="GitHub streak" />
-</p>
-
 ## Currently Exploring
 
 <p align="center">
