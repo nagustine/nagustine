@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Hologram portrait of Yaya">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10243a"/>
+      <stop offset="65%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="holoClip">
+      <circle cx="120" cy="120" r="101"/>
+    </clipPath>
+    <style>
+      .ring { fill: none; stroke: #58a6ff; stroke-width: 1; opacity: 0.42; }
+      .ring-soft { fill: none; stroke: #7ee7ff; stroke-width: 1.5; opacity: 0.18; filter: url(#softGlow); }
+      .tick { stroke: #58a6ff; stroke-width: 1; opacity: 0.45; }
+      .dots { fill: none; stroke-linecap: round; }
+      .t1 { stroke: #1f4e78; stroke-width: 2.1; opacity: 0.55; }
+      .t2 { stroke: #2f7ec2; stroke-width: 2.5; opacity: 0.78; }
+      .t3 { stroke: #58a6ff; stroke-width: 2.8; opacity: 0.92; }
+      .t4 { stroke: #7ee7ff; stroke-width: 3.1; opacity: 1; }
+      .t5 { stroke: #d7f7ff; stroke-width: 3.3; opacity: 1; filter: url(#softGlow); }
+      .scanline {
+        fill: #7ee7ff;
+        opacity: 0.18;
+        animation: scanMove 4.6s ease-in-out infinite alternate;
+      }
+      @keyframes scanMove {
+        0% { transform: translateY(20px); opacity: 0.05; }
+        50% { opacity: 0.22; }
+        100% { transform: translateY(220px); opacity: 0.05; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scanline { animation: none; display: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="240" height="240" rx="16" fill="#0d1117"/>
+  <circle cx="120" cy="120" r="112" fill="url(#bgGlow)"/>
+
+  <circle class="ring" cx="120" cy="120" r="114"/>
+  <circle class="ring" cx="120" cy="120" r="106" stroke-dasharray="2 6"/>
+  <circle class="ring-soft" cx="120" cy="120" r="102"/>
+  <g class="tick">
+    <line x1="120" y1="4" x2="120" y2="12"/>
+    <line x1="120" y1="228" x2="120" y2="236"/>
+    <line x1="4" y1="120" x2="12" y2="120"/>
+    <line x1="228" y1="120" x2="236" y2="120"/>
+  </g>
+
+  <g clip-path="url(#holoClip)">
+    <path class="dots t1" d="M44 76h.01M44 80h.01M44 84h.01M44 88h.01M44 92h.01M44 96h.01M44 100h.01M44 104h.01M44 108h.01M44 112h.01M44 116h.01M44 120h.01M44 124h.01M44 128h.01M44 132h.01M44 136h.01M44 140h.01M44 144h.01"/>
+    <path class="dots t2" d="M84 32h.01M84 36h.01M84 40h.01M84 44h.01M84 48h.01M84 52h.01M84 56h.01M84 60h.01M84 64h.01M84 68h.01M84 72h.01M84 76h.01M84 80h.01M84 84h.01M84 88h.01M84 92h.01"/>
+    <path class="dots t3" d="M104 24h.01M108 16h.01M108 20h.01M108 24h.01M108 28h.01M108 32h.01M108 36h.01M108 40h.01M108 44h.01M108 48h.01M108 52h.01M108 56h.01M108 60h.01M108 64h.01"/>
+    <path class="dots t4" d="M108 36h.01M112 40h.01M112 44h.01M112 48h.01M116 44h.01M116 48h.01M116 52h.01M116 56h.01M116 60h.01M116 64h.01M116 68h.01M116 72h.01M116 76h.01M116 80h.01M116 84h.01M116 88h.01"/>
+    <path class="dots t5" d="M112 24h.01M116 20h.01M120 16h.01M124 20h.01M128 24h.01M116 68h.01M120 68h.01M124 68h.01M112 76h.01M116 76h.01M120 76h.01M124 76h.01M128 76h.01"/>
+    <circle cx="112" cy="68" r="4.5" fill="#0d1117" opacity="0.82"/>
+    <circle cx="132" cy="68" r="4.5" fill="#0d1117" opacity="0.82"/>
+    <circle cx="113" cy="67" r="1.6" fill="#d7f7ff"/>
+    <circle cx="133" cy="67" r="1.6" fill="#d7f7ff"/>
+    <path d="M115 86 Q121 91 128 86" fill="none" stroke="#0d1117" stroke-width="2.2" opacity="0.65" stroke-linecap="round"/>
+    <rect class="scanline" x="18" y="0" width="204" height="8" rx="4"/>
+  </g>
+</svg>
